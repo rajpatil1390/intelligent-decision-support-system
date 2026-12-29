@@ -947,12 +947,13 @@ Please do not commit `.env`, anything in `workspace/`, or code from the AutoML-A
 
 | Member | Role | Main contributions | Links |
 |---|---|---|---|
-| **Raj Vishwas Patil** | GenAI / Agents Lead | • LLM client (timeouts, capped retries, structured outputs) and prompt templates<br>• Requirement, Knowledge, Model and Insight agents | LinkedIn: `<https://www.linkedin.com/in/raj-patil-223172290/>`<br>GitHub: `<https://github.com/rajpatil1390>` |
-| **Bhavesh Vinod Patil** | ML Engine | • Data module, model zoo, Optuna tuner and trainer<br>• Verifier, SHAP explanations, recommender and the evaluation study | LinkedIn: `<LINKEDIN_URL>`<br>GitHub: `<GITHUB_URL>` |
-| **Chaitany Rajesh Naval** | Backend / API / DB | • Settings, logging, run-state persistence and the code sandbox<br>• FastAPI backend, background worker and SQLite database | LinkedIn: `<LINKEDIN_URL>`<br>GitHub: `<GITHUB_URL>` |
-| **Varun Darshan Chaudhari** | UI / Testing / Docs | • Test harness, synthetic samples and the report builder<br>• Streamlit UI and theme, documentation | LinkedIn: `<LINKEDIN_URL>`<br>GitHub: `<GITHUB_URL>` |
+| **Raj Vishwas Patil** | GenAI / Agents Lead | LLM client, prompt templates, Requirement, Knowledge, Model and Insight agents | [LinkedIn](https://www.linkedin.com/in/raj-patil-223172290/) · [GitHub](https://github.com/rajpatil1390) |
+| **Bhavesh Vinod Patil** | ML Engine | Data module, model zoo, Optuna tuner, trainer, Verifier, SHAP explanations and evaluation | [LinkedIn](https://www.linkedin.com/in/bhavesh-patil-436a5a392/) · [GitHub](https://github.com/bhaveshvinodpatil20) |
+| **Chaitany Rajesh Naval** | Backend / API / DB | Settings, logging, persistence, sandbox, FastAPI and SQLite | [LinkedIn](<LINKEDIN_URL>) · [GitHub](<GITHUB_URL>) |
+| **Varun Darshan Chaudhari** | UI / Testing / Docs | Test harness, synthetic samples, report builder, Streamlit UI and documentation | [LinkedIn](<LINKEDIN_URL>) · [GitHub](<GITHUB_URL>) |
 
-**Project guide:** Dr. Arjun Jadhaw<br>
+**Project guide:** Dr. Arjun Jadhaw
+
 **Institution:** Department of Data Science, G H Raisoni College of Engineering & Management, Jalgaon
 
 ## Acknowledgements
