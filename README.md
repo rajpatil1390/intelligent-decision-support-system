@@ -40,7 +40,7 @@ actionable decisions.**
 - [Evaluation](#evaluation) — [methodology](#methodology), [results](#results), [ablation](#ablation),
   [robustness](#robustness), [explanation stability](#explanation-stability), [figures](#figures)
 - [Tech stack](#tech-stack)
-- [Quick start](#quick-start) · [Configuration](#configuration) · [API endpoints](#api-endpoints)
+- [Quick start](#quick-start) · [Run with Docker](#run-with-docker) · [Configuration](#configuration) · [API endpoints](#api-endpoints)
 - [Security and privacy](#security-and-privacy) · [Security & trust (v1.1)](#security--trust-v11) ·
   [Deployment](#deployment)
 - [Project structure](#project-structure) · [Testing](#testing)
@@ -623,6 +623,33 @@ python -m streamlit run ui/app.py --server.address localhost
 Or in one process, like the hosted demo: `IDSS_EMBEDDED_API=1 python -m streamlit run ui/app.py --server.address
 localhost` (the UI starts the API itself; see [Streamlit Community Cloud](#streamlit-community-cloud-free)).
 
+### Run with Docker
+
+Needs only Git and Docker (on Windows: Docker Desktop, running) — no local Python. From the project root:
+
+```powershell
+docker compose -f deploy/docker/docker-compose.yml up --build -d
+```
+
+The first build downloads the ML packages and takes a few minutes; later builds use the cache. The UI starts once the
+API is healthy: open `http://localhost:8501` (API docs: `http://localhost:8000/docs`).
+
+- **LLM settings (optional):** copy `.env.example` to `.env` before starting. Only the API container receives it, at
+  start time; it is never copied into an image. Without `.env` IDSS runs offline. For Ollama on your own machine set
+  `LLM_BASE_URL=http://host.docker.internal:11434/v1`.
+- **Data:** runs, uploads and the database live in the Docker volume `idss_workspace`, separate from the local
+  `workspace/` folder.
+- **Access:** both ports are published on `127.0.0.1` only, because IDSS has no user accounts.
+- **Reports:** use the download buttons; the "Open PDF" links in the *All reports* table point to the internal
+  address `http://api:8000`, which a browser cannot open.
+
+```powershell
+docker compose -f deploy/docker/docker-compose.yml down
+```
+
+This stops and removes the containers and keeps your runs; adding `-v` deletes them too. How it all works:
+[docs/cloud-notes/01-docker.md](docs/cloud-notes/01-docker.md).
+
 ### First run
 
 Open `http://localhost:8501` and press **Demo Mode** on the Home page: it uploads the bundled
@@ -802,6 +829,7 @@ visitor's browser — and the download buttons are used instead.
 ├── data/
 │   ├── samples/         Five synthetic sample datasets (scripts/make_samples.py)
 │   └── knowledge/       Best-practice notes indexed for retrieval-augmented planning
+├── deploy/docker/       Dockerfiles for the API and the UI, docker-compose.yml
 ├── scripts/             Run scripts, evaluation (+ explanation stability), diagrams, screenshots, demo GIF, builders
 ├── tests/               Offline pytest suite (fake LLM, temporary workspace)
 ├── docs/                Architecture, user manual, API reference, testing, results, diagrams, report, assets
@@ -939,6 +967,7 @@ Please do not commit `.env`, anything in `workspace/`, or code from the AutoML-A
 | [Testing](docs/testing.md) | Test inventory, coverage, what is tested |
 | [Evaluation](docs/results/evaluation.md) | Benchmark, ablation and robustness results with charts |
 | [Explanation stability](docs/results/stability.md) | How much drivers and what-if answers change between seeds (v1.1) |
+| [Cloud notes: Docker](docs/cloud-notes/01-docker.md) | Our Docker setup explained in simple English, plus [interview questions](docs/cloud-notes/01-docker-interview.md) |
 | [Changelog](CHANGELOG.md) | What changed in each release |
 | [Limitations and future work](docs/limitations_future_work.md) | Known limitations and next steps |
 | [Project report](docs/report/) | Full report content (Markdown chapters; Word/PDF in `docs/report/final/`) |
