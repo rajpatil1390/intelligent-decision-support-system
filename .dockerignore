@@ -1,0 +1,34 @@
+# Files that are never sent to the Docker build (see docs/cloud-notes/01-docker.md).
+# Smaller context = faster builds, and a secret that is not sent can never end up in an image.
+
+# Secrets
+.env*
+.streamlit/secrets.toml
+
+# Git, editor and local tool settings
+.git
+.gitignore
+.claude
+CLAUDE.md
+*.local.json
+
+# Python environments and caches (the image installs its own Linux packages)
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# All of workspace/ (runs, uploads, logs, database): it lives in the named volume, not in the image
+workspace
+
+# Not needed to run the app
+tests
+docs
+scripts
+marketing
+playground
+reference
+deploy
+*.md
