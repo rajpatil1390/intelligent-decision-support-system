@@ -1,0 +1,30 @@
+# IDSS UI (Streamlit). Build from the project root:
+#   docker build -f deploy/docker/Dockerfile.ui -t idss-ui .
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Same lines as Dockerfile.api up to here, so Docker builds and stores this big layer only once for both images.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Non-root user. The UI writes no project files, so it owns nothing under /app.
+RUN useradd --create-home --uid 1000 idss
+
+# Theme and upload limit, the Demo Mode dataset, and the UI code.
+COPY .streamlit/config.toml .streamlit/config.toml
+COPY data/samples/ data/samples/
+COPY ui/ ui/
+
+USER idss
+
+EXPOSE 8501
+
+# Streamlit's built-in health endpoint.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=4 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4)"]
+
+CMD ["python", "-m", "streamlit", "run", "ui/app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]

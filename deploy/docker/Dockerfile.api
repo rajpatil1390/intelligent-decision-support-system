@@ -1,0 +1,37 @@
+# IDSS API (FastAPI + Uvicorn). Build from the project root:
+#   docker build -f deploy/docker/Dockerfile.api -t idss-api .
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Dependencies first: this slow layer is rebuilt only when requirements.txt changes.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# OpenMP runtime, needed by LightGBM and missing from the slim image (same as packages.txt).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Non-root user. It owns only workspace/; the code below stays owned by root, so the app cannot change it.
+RUN useradd --create-home --uid 1000 idss \
+    && install -d -o idss -g idss /app/workspace
+
+COPY configs/ configs/
+COPY data/knowledge/ data/knowledge/
+COPY idss/ idss/
+COPY api/ api/
+
+USER idss
+
+EXPOSE 8000
+
+# slim has no curl, so Python makes the request. An error or a non-2xx answer exits with a non-zero code.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=4 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+
+# One process on purpose: runs execute on a single in-process worker thread (api/worker.py).
+CMD ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
