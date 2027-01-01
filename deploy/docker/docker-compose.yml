@@ -1,0 +1,38 @@
+# IDSS on one machine: API + UI. Run from the project root:
+#   docker compose -f deploy/docker/docker-compose.yml up --build -d
+# Relative paths here start from this file's folder, so ../.. is the project root.
+name: idss
+
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.api
+    image: idss-api
+    # Read when the container starts, never copied into the image. Without a .env file IDSS runs offline (no LLM).
+    env_file:
+      - path: ../../.env
+        required: false
+    volumes:
+      - workspace:/app/workspace  # runs, uploads, logs and the SQLite database survive container removal
+    ports:
+      - "127.0.0.1:8000:8000"  # this machine only: IDSS has no login
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.ui
+    image: idss-ui
+    # No env_file: the UI needs no secrets, only the address of the API.
+    environment:
+      IDSS_API_URL: http://api:8000  # "api" is the service name above; Docker's DNS resolves it
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  workspace:
