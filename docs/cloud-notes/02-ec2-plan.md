@@ -192,6 +192,9 @@ $sg = aws ec2 create-security-group --group-name idss-sg --description "IDSS ser
 
 ## 6. Step C: start the server (costs begin here)
 
+The files of this step are in [`deploy/aws/ec2/`](../../deploy/aws/ec2/README.md), with a helper to start, stop and open
+the server.
+
 `user-data.sh` runs once, as root, at the first start. It installs Docker, sets the 4-hour switch-off, and downloads our
 code.
 

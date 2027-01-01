@@ -1,0 +1,8 @@
+[Unit]
+Description=Stop this server 4 hours after boot
+
+[Timer]
+OnBootSec=4h
+
+[Install]
+WantedBy=timers.target
