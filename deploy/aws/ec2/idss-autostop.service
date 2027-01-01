@@ -1,0 +1,6 @@
+[Unit]
+Description=Stop this server to save money
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl poweroff
